@@ -1,46 +1,63 @@
-# Getting Started with Create React App
+# Scooter Web Store
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web store for electric kickscooters and accessories, built with **React**, **TypeScript** and **Redux**. Customers can compare models, add products to the cart and place an order.
 
-## Available Scripts
+This is a learning project: a TypeScript rewrite of my earlier [JavaScript version](https://github.com/cayceworld/scooter-web-store). It is not connected to Segway, and no real orders are processed.
 
-In the project directory, you can run:
+## Preview
 
-### `npm start`
+![Scooter store main page](./public/screenshot.png)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Features
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- Choose a kickscooter to see its photos, price, stock status, warranty options and packing list
+- Accessories page
+- Cart with changeable quantities
+- Order form with required-field validation
+- Stock is reduced after an order is placed
+- Separate desktop and mobile layouts, with swipeable sliders on mobile
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React 18**, **React Router 6**
+- **TypeScript** in strict mode
+- **Redux** with **Redux Thunk**, with typed state and actions
+- **React Hook Form**, **Swiper**, **React Tabs**
+- **SCSS Modules**
+- **JSON Server** as a mock REST API
 
-### `npm run build`
+## Getting started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/cayceworld/scooter-web-store-ts.git
+cd scooter-web-store-ts
+yarn install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Start the mock API in one terminal:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npx json-server public/db/app.json --routes public/db/routes.json --port 3131
+```
 
-### `npm run eject`
+Start the app in a second terminal, then open http://localhost:3000:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+yarn start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Test orders are saved to `public/db/app.json`. To reset the data, run `git checkout public/db/app.json`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Project structure
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+  components/
+    pages/      one folder per route: Main, Accessories, Cart, Orders, Info
+    features/   products, accessories and cart
+    views/      navigation, product info, packing list
+    layout/     header and footer
+  redux/        one file per state slice: actions, thunks and reducer
+  types/        shared TypeScript types
+public/db/      mock API data
+```
